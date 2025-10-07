@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:ChatClient.Converters"
+             x:Class="ChatMobileClient.Views.ChatPage"
+             Title="Chat Public">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto" Padding="10">
+        <!-- Zone des messages -->
+        <CollectionView x:Name="MessagesView"
+                        ItemsSource="{Binding Messages}"
+                        Grid.Row="0"
+                        VerticalOptions="FillAndExpand"
+                        SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="5">
+                        <Frame
+                            CornerRadius="15"
+                            HasShadow="False"
+                            BackgroundColor="{Binding IsMine, Converter={StaticResource BoolToColorConverter}}"
+                            Margin="{Binding IsMine, Converter={StaticResource BoolToMarginConverter}}"
+                            HorizontalOptions="{Binding IsMine, Converter={StaticResource BoolToAlignmentConverter}}">
+
+                            <StackLayout>
+                                <Label Text="{Binding User}"
+                                       FontAttributes="Bold"
+                                       FontSize="12"
+                                       TextColor="WhiteSmoke"
+                                       IsVisible="{Binding IsMine, Converter={StaticResource BoolInverseConverter}}"/>
+
+                                <Label Text="{Binding Content}"
+                                       FontSize="14"
+                                       TextColor="Black"
+                                       LineBreakMode="WordWrap"/>
+
+                                <Label Text="{Binding CreatedAt, StringFormat='{0:HH:mm}'}"
+                                       FontSize="10"
+                                       HorizontalOptions="End"
+                                       TextColor="WhiteSmoke"/>
+                            </StackLayout>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Barre de saisie -->
+        <StackLayout Orientation="Horizontal"
+                     Grid.Row="1"
+                     Spacing="5"
+                     VerticalOptions="End"
+                     Padding="5,10">
+            <Entry x:Name="MessageEntry"
+                   Placeholder="Tape ton message..."
+                   HorizontalOptions="FillAndExpand"
+                   FontSize="14"/>
+            <Button Text="Envoyer"
+                    Clicked="SendButton_Clicked"
+                    BackgroundColor="#0078FF"
+                    TextColor="White"
+                    CornerRadius="10"/>
+        </StackLayout>
+    </Grid>
+</ContentPage>
